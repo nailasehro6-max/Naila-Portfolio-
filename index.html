@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naila | Front-End Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+body{
+  background:#f4f6fb;
+  color:#333;
+  scroll-behavior:smooth;
+}
+header{
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:white;
+  text-align:center;
+  padding:80px 20px;
+}
+header h1{
+  font-size:48px;
+}
+header p{
+  font-size:20px;
+  margin-top:10px;
+}
+nav{
+  background:#222;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+nav ul{
+  display:flex;
+  justify-content:center;
+  list-style:none;
+}
+nav ul li a{
+  color:white;
+  padding:15px 20px;
+  display:block;
+  text-decoration:none;
+}
+nav ul li a:hover{
+  background:#444;
+  border-radius:8px;
+}
+section{
+  padding:80px 20px;
+  max-width:1100px;
+  margin:auto;
+}
+h2{
+  text-align:center;
+  font-size:36px;
+  margin-bottom:40px;
+}
+h2::after{
+  content:"";
+  width:70px;
+  height:4px;
+  background:#667eea;
+  display:block;
+  margin:10px auto;
+  border-radius:5px;
+}
+.about p{
+  text-align:center;
+  max-width:800px;
+  margin:auto;
+  font-size:18px;
+  line-height:1.8;
+}
+.skills{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+.skill{
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  text-align:center;
+  font-weight:600;
+}
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+.project{
+  background:white;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+.project:hover{
+  transform:translateY(-10px);
+}
+.project h3{
+  margin-bottom:10px;
+  color:#667eea;
+}
+.contact{
+  max-width:600px;
+  margin:auto;
+  background:white;
+  padding:40px;
+  border-radius:15px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.1);
+}
+.contact input,.contact textarea{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+.contact button{
+  width:100%;
+  padding:14px;
+  margin-top:20px;
+  background:#667eea;
+  color:white;
+  border:none;
+  font-size:18px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.contact button:hover{
+  background:#764ba2;
+}
+footer{
+  background:#222;
+  color:white;
+  text-align:center;
+  padding:25px;
+  margin-top:60px;
+}
+#msg{
+  text-align:center;
+  margin-top:10px;
+  color:green;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Naila</h1>
+  <p>Front-End Web Developer | HTML • CSS • JavaScript</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="about" class="about">
+  <h2>About Me</h2>
+  <p>
+    Hi! I’m Naila, a Front-End Web Developer specializing in modern, responsive and user-friendly websites. I convert designs into clean, professional code and help businesses build strong online presence.
+  </p>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill">HTML5</div>
+    <div class="skill">CSS3</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Bootstrap</div>
+    <div class="skill">Responsive Design</div>
+    <div class="skill">Figma to HTML</div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>My Projects</h2>
+  <div class="projects">
+    <div class="project">
+      <h3>Restaurant Website</h3>
+      <p>Modern responsive restaurant website with animations and clean UI.</p>
+    </div>
+    <div class="project">
+      <h3>City Survey Website</h3>
+      <p>Professional survey website for smart city feedback.</p>
+    </div>
+    <div class="project">
+      <h3>Portfolio Website</h3>
+      <p>Personal portfolio showcasing skills and projects.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Hire Me</h2>
+  <div class="contact">
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <div id="msg"></div>
+  </div>
+</section>
+
+<footer>
+  © 2026 | Portfolio of Naila – Front-End Developer
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  document.getElementById("msg").innerText="Message sent successfully!";
+  this.reset();
+});
+</script>
+
+</body>
+</html>
